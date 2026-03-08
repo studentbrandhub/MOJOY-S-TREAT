@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOJOY'S TREATS</title>
+
+  <style>
+  :root {
+    --primary: #1f6f4a;
+    --accent: #f8f5f0;
+    --highlight: #d4af37;
+    --text: #1f1f1f;
+    --muted: #555;
+    --card: #ffffff;
+    --shadow: rgba(31, 31, 31, 0.15);
+    --radius: 14px;
+    scroll-behavior: smooth;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #fbfaf8 0%, #f0f2f0 100%);
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(248, 245, 240, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .nav-container {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    background: rgba(255, 255, 255, 0.65);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .nav-links { display: flex; gap: 18px; align-items: center; }
+  .nav-links a { font-weight: 600; padding: 10px; border-radius: 999px; transition: background 0.2s; }
+  .nav-links a:hover { background: rgba(31, 111, 74, 0.12); }
+  .menu-toggle { display: none; }
+
+  .section { padding: 110px 20px 70px; }
+  .container { max-width: 1024px; margin: 0 auto; }
+
+  .hero {
+    min-height: 92vh;
+    background: linear-gradient(135deg, rgba(31,111,74,0.9) 0%, rgba(212,175,55,0.78) 70%), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: #fff;
+  }
+  .hero::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, rgba(31,111,74,0.75) 0%, rgba(0,0,0,0.25) 100%);
+  }
+  .hero .content {
+    position: relative;
+    max-width: 720px;
+    z-index: 1;
+  }
+  .hero h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); margin: 0 0 18px; letter-spacing: 0.1em; }
+  .hero h2 { margin: 0 0 18px; font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 500; }
+  .hero p { max-width: 520px; margin: 0 0 28px; opacity: 0.92; }
+  .hero .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 14px 25px rgba(31,111,74,0.25); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 20px 32px rgba(31,111,74,0.32); }
+  .btn-accent { background: rgba(248,245,240,0.95); color: var(--primary); border-color: rgba(31,111,74,0.25); }
+  .btn-accent:hover { transform: translateY(-1px); box-shadow: 0 14px 25px rgba(31,111,74,0.2); }
+
+  .card-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px var(--shadow);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 42px rgba(31,31,31,0.18); }
+  .card img { width: 100%; height: 180px; object-fit: cover; }
+  .card-body { padding: 18px 18px 24px; }
+  .card-title { margin: 0 0 10px; font-size: 1.25rem; font-weight: 700; }
+  .card-desc { margin: 0 0 14px; color: var(--muted); }
+  .card-price { font-weight: 700; color: var(--primary); }
+
+  .section-title { display: inline-flex; align-items: center; gap: 12px; font-size: 1.7rem; margin: 0 0 22px; }
+  .section-title::before {
+    content: "";
+    width: 48px; height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--highlight));
+    border-radius: 999px;
+  }
+  .text-card {
+    background: rgba(255,255,255,0.92);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    box-shadow: 0 14px 28px rgba(31,31,31,0.12);
+  }
+  .text-card p { margin: 0; color: var(--muted); }
+
+  .social-grid {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 999px;
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .social-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.25); }
+
+  footer {
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .footer-brand { font-weight: 700; margin-bottom: 6px; }
+
+  .whatsapp-float {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+  .whatsapp-float:hover { transform: translateY(-3px); }
+  .whatsapp-float svg { width: 26px; height: 26px; fill: #fff; }
+
+  @media (max-width: 720px) {
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: var(--accent);
+      border-bottom: 1px solid rgba(0,0,0,0.12);
+    }
+
+    /* ...existing mobile rules... */
+  
+
+    .nav-links { display: none; }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(31,111,74,0.3);
+      background: rgba(255,255,255,0.85);
+      cursor: pointer;
+    }
+    .mobile-menu {
+      position: absolute;
+      top: 64px;
+      right: 18px;
+      width: 240px;
+      background: rgba(31, 111, 74, 0.95);
+      border-radius: 18px;
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      z-index: 998;
+    }
+   .mobile-menu a {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+  .mobile-menu a:hover { background: rgba(255,255,255,0.2); }
+    .mobile-menu.show { display: flex; }
+  }
+</style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">MOJOY'S TREATS</div>
+      <nav>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#products">Products</a>
+          <a href="#order">Order</a>
+          <a href="#social">Social</a>
+        </div>
+        <button class="menu-toggle" aria-label="Open menu" id="menuToggle">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#1f6f4a" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+      </nav>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#order">Order</a>
+      <a href="#social">Social</a>
+      <a href="https://wa.me/2349030694711" target="_blank" rel="noreferrer">WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="section hero" id="home">
+    <div class="container">
+      <div class="content">
+        <h1>MOJOY'S TREATS</h1>
+        <h2>Sweet Moments Made Delicious</h2>
+        <p>Delicious cakes, snacks, and drinks prepared with love for birthdays, weddings, and special occasions.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#products">View Products</a>
+          <a class="btn btn-accent" href="https://wa.me/2349030694711" target="_blank" rel="noreferrer">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-title">About MOJOY'S TREATS</div>
+      <div class="text-card">
+        <p>MOJOY'S TREATS is a baking brand dedicated to delivering delicious homemade cakes, snacks, and drinks for every special occasion. From birthdays to weddings and everyday treats, we focus on quality, taste, and beautiful presentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-title">Our Products</div>
+      <div class="card-grid">
+        <div class="card">
+          <img src="M1.jpeg" alt="Meat Pie">
+          <div class="card-body">
+            <h3 class="card-title">Meat Pie</h3>
+            <p class="card-desc">A freshly baked meat pie with a rich, savory filling made from seasoned minced meat and soft pastry. Perfect as a quick snack or a satisfying treat.</p>
+            <div class="card-price">₦900</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="M2.jpeg" alt="Crunchy Chin Chin">
+          <div class="card-body">
+            <h3 class="card-title">Crunchy Chin Chin</h3>
+            <p class="card-desc">Sweet, crunchy, and addictive bite-sized chin chin made from a delicious homemade recipe. Perfect for parties, gifting, or everyday snacking.</p>
+            <div class="card-price">Depends on size</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="M3.jpeg" alt="Cake">
+          <div class="card-body">
+            <h3 class="card-title">Cake</h3>
+            <p class="card-desc">Soft, delicious cakes baked fresh and beautifully designed for birthdays and special celebrations.</p>
+            <div class="card-price">Depends on size, design, and flavor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="order">
+    <div class="container">
+      <div class="section-title">Place Your Order</div>
+      <div class="text-card">
+        <p>Interested in our delicious treats? Click the button below to order directly on WhatsApp.</p>
+        <div style="margin-top:16px;">
+          <a class="btn btn-primary" href="https://wa.me/2349030694711" target="_blank" rel="noreferrer">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="social">
+    <div class="container">
+      <div class="section-title">Follow MOJOY'S TREATS</div>
+      <div class="social-grid">
+        <a class="social-btn" href="https://tiktok.com/@mojoys_treat" target="_blank" rel="noreferrer">
+          <svg width="22" height="22" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12.07 2c-.34 0-.7.02-1.05.06v6.26c.3-.05.58-.07.84-.07 1.78 0 3.22 1.47 3.22 3.3S13.84 15.8 12.07 15.8c-1.78 0-3.22-1.47-3.22-3.3 0-1.6 1.07-2.92 2.5-3.18V6.52c-2.43.3-4.33 2.29-4.33 4.83 0 2.74 2.22 4.96 4.96 4.96 2.74 0 4.96-2.22 4.96-4.96V7.08h1.36c.08 0 .16 0 .24.01v-1.7c-.82-.13-1.65-.2-2.47-.21V2z"/>
+          </svg>
+          TikTok
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="credits">
+    <div class="container">
+      <div class="text-card" style="text-align:center;">
+        <p><strong>Powered by</strong> Student Brand Hub<br/>
+        <strong>Courtesy:</strong> LFM<br/>
+        <strong>Sponsored by:</strong> Salamdev 👨‍💻</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">MOJOY'S TREATS</div>
+    <div>Sweet Moments Made Delicious</div>
+    <div>Powered by Student Brand Hub</div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/2349030694711" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.94 11.94 0 0012 0a11.68 11.68 0 00-8.27 3.43A11.9 11.9 0 000 12c0 2.05.53 4.06 1.52 5.83L0 24l6.35-1.63A11.9 11.9 0 0012 24c3.19 0 6.17-1.24 8.44-3.5A11.94 11.94 0 0024 12a11.95 11.95 0 00-3.48-8.52zM12 22c-2.33 0-4.52-.77-6.27-2.2l-.45-.33-3.77.97.99-3.67-.29-.47A9.93 9.93 0 012 12c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10zm5.23-7.52c-.23-.11-1.35-.67-1.56-.75-.21-.08-.36-.12-.51.11s-.58.75-.71.9c-.13.15-.26.18-.49.06-.23-.12-.97-.36-1.85-1.15-.68-.61-1.14-1.37-1.28-1.6-.14-.23-.02-.35.1-.46.1-.1.23-.26.34-.39.11-.13.15-.23.23-.38.08-.15.04-.28-.02-.39-.06-.11-.51-1.24-.7-1.7-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01s-.39.06-.59.28c-.2.22-.77.75-.77 1.83s.79 2.13.9 2.28c.11.15 1.56 2.38 3.78 3.34.53.23.94.37 1.26.47.53.17 1.01.15 1.39.09.42-.07 1.35-.55 1.54-1.08.19-.52.19-.97.13-1.07-.06-.1-.22-.15-.45-.26z"/>
+    </svg>
+  </a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('show');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (ev) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          ev.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          mobileMenu.classList.remove('show');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
